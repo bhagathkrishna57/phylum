@@ -13,6 +13,7 @@ export type StudyPdf = {
   sizeLabel: string;
   url: string;
   downloadName: string;
+  category: "material" | "class-test";
   subjectId: string;
   chapterName: string;
   alsoIn?: { subjectId: string; chapterName: string }[];
@@ -347,6 +348,7 @@ export const studyDocuments: StudyPdf[] = [
     sizeLabel: "224 KB",
     url: "/notes/sexual-reproduction-in-flowering-plants.pdf",
     downloadName: "Sexual-Reproduction-In-Flowering-Plants.pdf",
+    category: "class-test",
     subjectId: "botany",
     chapterName: "SEXUAL REPRODUCTION IN FLOWERING PLANTS",
     alsoIn: [{ subjectId: "phylum-examinations", chapterName: "BIOLOGY" }],
