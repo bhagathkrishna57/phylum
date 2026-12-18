@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Download, ExternalLink, X } from "lucide-react";
 import { useState } from "react";
 import { AppShell, BackLink, TopBar, XpBadge, meta } from "@/components/AppShell";
-import { PdfPreviewModal } from "@/components/PdfViewer";
+import { PdfPreviewModal, PdfResourceRow } from "@/components/PdfViewer";
 import { SubjectIcon } from "@/components/SubjectIcon";
 import { studyDocuments, type StudyPdf, type SubjectIconId } from "@/lib/study";
 
@@ -53,6 +53,10 @@ export const Route = createFileRoute("/library")({
 function Page() {
   const [previewDoc, setPreviewDoc] = useState<StudyPdf | null>(null);
   const [missingMaterial, setMissingMaterial] = useState<MaterialCard | null>(null);
+  const materialCardIds = new Set(MATERIALS_2026_2027.map((item) => item.docId));
+  const additionalMaterials = studyDocuments.filter(
+    (doc) => doc.category === "material" && !materialCardIds.has(doc.id),
+  );
 
   return (
     <AppShell nav={false} avatarOffset="plain">
@@ -132,6 +136,19 @@ function Page() {
             })}
           </div>
         </section>
+
+        {additionalMaterials.length > 0 && (
+          <section className="rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
+            <h2 className="mb-3 font-display text-[17px] font-bold text-[#1E1E22]">
+              More Study Materials
+            </h2>
+            <div className="space-y-3">
+              {additionalMaterials.map((doc) => (
+                <PdfResourceRow key={doc.id} doc={doc} onOpen={setPreviewDoc} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {missingMaterial && (
