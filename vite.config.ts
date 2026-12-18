@@ -9,6 +9,9 @@ export default defineConfig(({ command }) => ({
   server: {
     host: "::",
     port: 8080,
+    watch: {
+      ignored: ["**/.output/**", "**/.tanstack/**", "**/.nitro/**"],
+    },
   },
   resolve: {
     alias: {
