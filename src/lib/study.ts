@@ -13,10 +13,32 @@ export type StudyPdf = {
   sizeLabel: string;
   url: string;
   downloadName: string;
-  category: "material" | "class-test";
+  category: "material" | "class-test" | "note";
   subjectId: string;
   chapterName: string;
   alsoIn?: { subjectId: string; chapterName: string }[];
+};
+
+export type PearlNoteTopic = {
+  number: number;
+  title: string;
+  docId?: string;
+};
+
+export type PearlChapter = {
+  name: string;
+  videos: number | null;
+  exercises: number | null;
+  notes: number | null;
+  noteTopics?: PearlNoteTopic[];
+};
+
+export type PearlSubject = {
+  id: string;
+  label: string;
+  icon: SubjectIconId;
+  fallbackSubjectId: string;
+  chapters: PearlChapter[];
 };
 
 export type SubjectIconId =
@@ -439,7 +461,137 @@ export const studyDocuments: StudyPdf[] = [
     chapterName: "SEXUAL REPRODUCTION IN FLOWERING PLANTS",
     alsoIn: [{ subjectId: "phylum-examinations", chapterName: "BIOLOGY" }],
   },
+  {
+    id: "pearl-physics-electric-charges-and-fields-01-introduction",
+    title: "1. Introduction",
+    subtitle: "PHYLUM • Pearl Physics 2026–27 • Electric Charges & Fields",
+    pages: 22,
+    sizeLabel: "7.1 MB",
+    url: "/notes/physics-electric-charges-and-fields-01-introduction.pdf",
+    downloadName: "INTRODUCTION.pdf",
+    category: "note",
+    subjectId: "pearl-physics",
+    chapterName: "Electric Charges & Fields",
+    alsoIn: [{ subjectId: "physics", chapterName: "ELECTRIC CHARGES AND FIELDS" }],
+  },
+  {
+    id: "pearl-physics-electric-charges-and-fields-02-properties-of-electric-charge",
+    title: "2. Properties of Electric Charge",
+    subtitle: "PHYLUM • Pearl Physics 2026–27 • Electric Charges & Fields",
+    pages: 15,
+    sizeLabel: "7.2 MB",
+    url: "/notes/physics-electric-charges-and-fields-02-properties-of-electric-charge.pdf",
+    downloadName: "PROPERTIES_OF_ELECTRIC_CHARGE.pdf",
+    category: "note",
+    subjectId: "pearl-physics",
+    chapterName: "Electric Charges & Fields",
+    alsoIn: [{ subjectId: "physics", chapterName: "ELECTRIC CHARGES AND FIELDS" }],
+  },
 ];
+
+const toPearlChapters = (subjectId: string): PearlChapter[] =>
+  (subjects.find((s) => s.id === subjectId)?.chapters ?? []).map((c) => ({
+    name: c.name,
+    videos: c.videos,
+    exercises: c.exercises,
+    notes: c.notes,
+  }));
+
+const pch = (
+  name: string,
+  videos: number | null,
+  exercises: number | null,
+  notes: number | null,
+  noteTopics?: PearlNoteTopic[],
+): PearlChapter =>
+  noteTopics ? { name, videos, exercises, notes, noteTopics } : { name, videos, exercises, notes };
+
+export const pearlSubjects: PearlSubject[] = [
+  {
+    id: "physics",
+    label: "Physics – 2026–27",
+    icon: "physics",
+    fallbackSubjectId: "physics",
+    chapters: [
+      pch("Electric Charges & Fields", 20, 0, 22, [
+        {
+          number: 1,
+          title: "Introduction",
+          docId: "pearl-physics-electric-charges-and-fields-01-introduction",
+        },
+        {
+          number: 2,
+          title: "Properties of Electric Charge",
+          docId: "pearl-physics-electric-charges-and-fields-02-properties-of-electric-charge",
+        },
+        { number: 3, title: "Coulomb's Law and Superposition" },
+        { number: 4, title: "Question Discussion" },
+        { number: 5, title: "Electric Field" },
+        { number: 6, title: "Question Discussion" },
+        { number: 7, title: "Electric Field Lines" },
+        { number: 8, title: "Electric Dipole" },
+        { number: 9, title: "Dipole in a Uniform Electric Field" },
+        { number: 10, title: "Electric Field on the Axial Line of an Electric Dipole" },
+        { number: 11, title: "Electric Field on the Equatorial Line of an Electric Dipole" },
+        { number: 12, title: "Question Discussion" },
+        { number: 13, title: "Electric Flux" },
+        { number: 14, title: "Continuous Charge Distribution" },
+      ]),
+      pch("01. Electric Potential & Capacitance", 16, 0, 18),
+      pch("02. Current Electricity", 23, 0, 25),
+      pch("03. Moving Charges & Magnetism", 22, 0, 24),
+      pch("04. Magnetism & Matter", 11, 0, 13),
+      pch("05. Electromagnetic Induction", 10, 0, 12),
+      pch("06. Alternating Current", 16, 0, 18),
+      pch("07. Electromagnetic Waves", 5, 0, 7),
+      pch("08. Ray Optics", 27, 0, 29),
+      pch("09. Wave Optics", 18, 0, 20),
+      pch("10. Dual Nature of Radiation & Matter", 11, 0, 13),
+      pch("11. Atoms", 14, 0, 16),
+      pch("12. Nuclei", 12, 0, 14),
+      pch("13. Semiconductor & Electronics", null, null, null),
+    ],
+  },
+  {
+    id: "chemistry",
+    label: "Chemistry – 2026–27",
+    icon: "chemistry",
+    fallbackSubjectId: "chemistry",
+    chapters: toPearlChapters("chemistry"),
+  },
+  {
+    id: "botany",
+    label: "Botany – 2026–27",
+    icon: "botany",
+    fallbackSubjectId: "botany",
+    chapters: toPearlChapters("botany"),
+  },
+  {
+    id: "zoology",
+    label: "Zoology – 2026–27",
+    icon: "zoology",
+    fallbackSubjectId: "zoology",
+    chapters: toPearlChapters("zoology"),
+  },
+  {
+    id: "mathematics",
+    label: "Mathematics – 2026–27",
+    icon: "mathematics",
+    fallbackSubjectId: "mathematics",
+    chapters: toPearlChapters("mathematics"),
+  },
+  {
+    id: "english",
+    label: "English",
+    icon: "english",
+    fallbackSubjectId: "english",
+    chapters: toPearlChapters("english"),
+  },
+];
+
+export function getStudyDocumentById(id: string): StudyPdf | undefined {
+  return studyDocuments.find((doc) => doc.id === id);
+}
 
 export function getDocumentsForChapter(subjectId: string, chapterName?: string): StudyPdf[] {
   return studyDocuments.filter((doc) => {

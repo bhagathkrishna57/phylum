@@ -10,7 +10,7 @@ export default defineConfig(({ command }) => ({
     host: "::",
     port: 8080,
     watch: {
-      ignored: ["**/.output/**", "**/.tanstack/**", "**/.nitro/**"],
+      ignored: ["**/.output/**", "**/.tanstack/**", "**/.nitro/**", "**/public/notes/**"],
     },
   },
   resolve: {

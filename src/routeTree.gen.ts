@@ -14,11 +14,12 @@ import { Route as BatchesRouteImport } from './routes/batches'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as OfflineRouteImport } from './routes/offline'
-import { Route as PearlRouteImport } from './routes/pearl'
 import { Route as PowerBatchRouteImport } from './routes/power-batch'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as TestsRouteImport } from './routes/tests'
 import { Route as BatchIdRouteImport } from './routes/batch.$id'
+import { Route as PearlIndexRouteImport } from './routes/pearl.index'
+import { Route as PearlIdRouteImport } from './routes/pearl.$id'
 import { Route as SubjectIdRouteImport } from './routes/subject.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -46,11 +47,6 @@ const OfflineRoute = OfflineRouteImport.update({
   path: '/offline',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PearlRoute = PearlRouteImport.update({
-  id: '/pearl',
-  path: '/pearl',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PowerBatchRoute = PowerBatchRouteImport.update({
   id: '/power-batch',
   path: '/power-batch',
@@ -71,6 +67,16 @@ const BatchIdRoute = BatchIdRouteImport.update({
   path: '/batch/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PearlIndexRoute = PearlIndexRouteImport.update({
+  id: '/pearl/',
+  path: '/pearl/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PearlIdRoute = PearlIdRouteImport.update({
+  id: '/pearl/$id',
+  path: '/pearl/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SubjectIdRoute = SubjectIdRouteImport.update({
   id: '/subject/$id',
   path: '/subject/$id',
@@ -83,12 +89,13 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/library': typeof LibraryRoute
   '/offline': typeof OfflineRoute
-  '/pearl': typeof PearlRoute
   '/power-batch': typeof PowerBatchRoute
   '/store': typeof StoreRoute
   '/tests': typeof TestsRoute
   '/batch/$id': typeof BatchIdRoute
+  '/pearl/$id': typeof PearlIdRoute
   '/subject/$id': typeof SubjectIdRoute
+  '/pearl/': typeof PearlIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -96,12 +103,13 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/library': typeof LibraryRoute
   '/offline': typeof OfflineRoute
-  '/pearl': typeof PearlRoute
   '/power-batch': typeof PowerBatchRoute
   '/store': typeof StoreRoute
   '/tests': typeof TestsRoute
   '/batch/$id': typeof BatchIdRoute
+  '/pearl/$id': typeof PearlIdRoute
   '/subject/$id': typeof SubjectIdRoute
+  '/pearl': typeof PearlIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -110,12 +118,13 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/library': typeof LibraryRoute
   '/offline': typeof OfflineRoute
-  '/pearl': typeof PearlRoute
   '/power-batch': typeof PowerBatchRoute
   '/store': typeof StoreRoute
   '/tests': typeof TestsRoute
   '/batch/$id': typeof BatchIdRoute
+  '/pearl/$id': typeof PearlIdRoute
   '/subject/$id': typeof SubjectIdRoute
+  '/pearl/': typeof PearlIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -125,12 +134,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/library'
     | '/offline'
-    | '/pearl'
     | '/power-batch'
     | '/store'
     | '/tests'
     | '/batch/$id'
+    | '/pearl/$id'
     | '/subject/$id'
+    | '/pearl/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -138,12 +148,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/library'
     | '/offline'
-    | '/pearl'
     | '/power-batch'
     | '/store'
     | '/tests'
     | '/batch/$id'
+    | '/pearl/$id'
     | '/subject/$id'
+    | '/pearl'
   id:
     | '__root__'
     | '/'
@@ -151,12 +162,13 @@ export interface FileRouteTypes {
     | '/community'
     | '/library'
     | '/offline'
-    | '/pearl'
     | '/power-batch'
     | '/store'
     | '/tests'
     | '/batch/$id'
+    | '/pearl/$id'
     | '/subject/$id'
+    | '/pearl/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,12 +177,13 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   LibraryRoute: typeof LibraryRoute
   OfflineRoute: typeof OfflineRoute
-  PearlRoute: typeof PearlRoute
   PowerBatchRoute: typeof PowerBatchRoute
   StoreRoute: typeof StoreRoute
   TestsRoute: typeof TestsRoute
   BatchIdRoute: typeof BatchIdRoute
+  PearlIdRoute: typeof PearlIdRoute
   SubjectIdRoute: typeof SubjectIdRoute
+  PearlIndexRoute: typeof PearlIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -210,13 +223,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfflineRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pearl': {
-      id: '/pearl'
-      path: '/pearl'
-      fullPath: '/pearl'
-      preLoaderRoute: typeof PearlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/power-batch': {
       id: '/power-batch'
       path: '/power-batch'
@@ -245,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BatchIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pearl/': {
+      id: '/pearl/'
+      path: '/pearl'
+      fullPath: '/pearl/'
+      preLoaderRoute: typeof PearlIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pearl/$id': {
+      id: '/pearl/$id'
+      path: '/pearl/$id'
+      fullPath: '/pearl/$id'
+      preLoaderRoute: typeof PearlIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/subject/$id': {
       id: '/subject/$id'
       path: '/subject/$id'
@@ -261,12 +281,13 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   LibraryRoute: LibraryRoute,
   OfflineRoute: OfflineRoute,
-  PearlRoute: PearlRoute,
   PowerBatchRoute: PowerBatchRoute,
   StoreRoute: StoreRoute,
   TestsRoute: TestsRoute,
   BatchIdRoute: BatchIdRoute,
+  PearlIdRoute: PearlIdRoute,
   SubjectIdRoute: SubjectIdRoute,
+  PearlIndexRoute: PearlIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

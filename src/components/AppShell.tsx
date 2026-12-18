@@ -29,7 +29,7 @@ export function BackLink({
   to,
   params,
 }: {
-  to: "/" | "/batches" | "/batch/$id";
+  to: "/" | "/batches" | "/batch/$id" | "/pearl";
   params?: { id: string };
 }) {
   return (
