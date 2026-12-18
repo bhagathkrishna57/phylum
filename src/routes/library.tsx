@@ -75,52 +75,55 @@ function Page() {
           <div className="space-y-3">
             {MATERIALS_2026_2027.map((item) => {
               const doc = studyDocuments.find((entry) => entry.id === item.docId);
+              const openBtnClass =
+                "inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#007F89] px-3 py-2.5 text-sm font-semibold text-white transition-transform active:scale-[0.99]";
+              const downloadBtnClass =
+                "inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1E1E22] px-3 py-2.5 text-sm font-semibold text-white transition-transform active:scale-[0.99]";
+
               return (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-2xl bg-white pr-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.06)]"
+                  className="rounded-2xl bg-white p-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.06)]"
                 >
-                  <span className="grid h-[76px] w-[76px] place-items-center bg-[#ECEFF3]">
-                    <SubjectIcon name={item.icon} />
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-[#ECEFF3]">
+                      <SubjectIcon name={item.icon} />
+                    </span>
 
-                  <div className="min-w-0 py-2.5">
-                    <h3 className="truncate font-display text-[15.5px] font-bold tracking-tight text-[#1E1E22]">
-                      {item.label}
-                    </h3>
-                    <p className="mt-0.5 truncate text-xs text-[#5B6370]">
-                      {doc ? `${doc.pages} Pages • ${doc.sizeLabel}` : "Original PDF needed"}
-                    </p>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate font-display text-[15.5px] font-bold tracking-tight text-[#1E1E22]">
+                        {item.label}
+                      </h3>
+                      <p className="mt-0.5 truncate text-xs text-[#5B6370]">
+                        {doc
+                          ? `${doc.pages} Pages • ${doc.sizeLabel}`
+                          : "Original PDF file required"}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="mt-3 grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => (doc ? setPreviewDoc(doc) : setMissingMaterial(item))}
+                      className={openBtnClass}
+                    >
+                      <ExternalLink className="size-4" />
+                      <span>Open</span>
+                    </button>
                     {doc ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setPreviewDoc(doc)}
-                          className="inline-flex items-center gap-1 rounded-xl bg-[#007F89] px-3 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.99]"
-                        >
-                          <ExternalLink className="size-3.5" />
-                          <span>View Now</span>
-                        </button>
-                        <a
-                          href={doc.url}
-                          download={doc.downloadName}
-                          aria-label={`Download ${item.label} study material`}
-                          className="grid size-8 place-items-center rounded-xl bg-[#1E1E22] text-white transition-transform active:scale-[0.99]"
-                        >
-                          <Download className="size-3.5" />
-                        </a>
-                      </>
+                      <a href={doc.url} download={doc.downloadName} className={downloadBtnClass}>
+                        <Download className="size-4" />
+                        <span>Download</span>
+                      </a>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setMissingMaterial(item)}
-                        className="inline-flex items-center gap-1 rounded-xl bg-[#007F89] px-3 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.99]"
+                        className={downloadBtnClass}
                       >
-                        <ExternalLink className="size-3.5" />
-                        <span>View Now</span>
+                        <Download className="size-4" />
+                        <span>Download</span>
                       </button>
                     )}
                   </div>
