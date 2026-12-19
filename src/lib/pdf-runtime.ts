@@ -20,6 +20,7 @@ const RANGE_CHUNK_SIZE = 1024 * 1024;
 export const DEFAULT_MOBILE_PDF_WIDTH = 416;
 
 let pdfJsPromise: Promise<PdfJsModule> | null = null;
+let idleWarmupScheduled = false;
 const pdfDocCache = new Map<string, CachedDocEntry>();
 const renderedPageCache = new Map<string, CachedPageEntry>();
 const pendingPrefetches = new Set<string>();
@@ -86,6 +87,20 @@ function ensurePdfJsRuntime(): Promise<PdfJsModule> {
 export function warmupPdfRuntime(): Promise<PdfJsModule> | null {
   if (typeof window === "undefined" || prefersNativePdfEmbed()) return null;
   return ensurePdfJsRuntime();
+}
+
+/** Schedules a one-time idle warmup of the pdf.js runtime on mobile/canvas browsers. */
+export function scheduleIdlePdfWarmup(): void {
+  if (typeof window === "undefined" || idleWarmupScheduled || prefersNativePdfEmbed()) return;
+  idleWarmupScheduled = true;
+  const run = () => {
+    void warmupPdfRuntime();
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(run, { timeout: 1200 });
+  } else {
+    window.setTimeout(run, 400);
+  }
 }
 
 export async function getCachedPdfDocument(url: string): Promise<PDFDocumentProxy> {

@@ -12,6 +12,7 @@ import {
   prefersNativePdfEmbed,
   prefetchPdfPreview,
   rasterizePageToCanvas,
+  scheduleIdlePdfWarmup,
   warmupPdfRuntime,
 } from "@/lib/pdf-runtime";
 import type { StudyPdf } from "@/lib/study";
@@ -24,6 +25,10 @@ export function PdfResourceRow({
   doc: StudyPdf;
   onOpen: (doc: StudyPdf) => void;
 }) {
+  useEffect(() => {
+    scheduleIdlePdfWarmup();
+  }, []);
+
   return (
     <div className="rounded-2xl bg-[#F4F6F9] p-3.5">
       <div className="flex items-start gap-3">

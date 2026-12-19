@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, ExternalLink, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AppShell, BackLink, TopBar, XpBadge, meta } from "@/components/AppShell";
 import { PdfPreviewModal, PdfResourceRow } from "@/components/PdfViewer";
 import { SubjectIcon } from "@/components/SubjectIcon";
-import { prefetchPdfPreview, warmupPdfRuntime } from "@/lib/pdf-runtime";
+import { prefetchPdfPreview, scheduleIdlePdfWarmup, warmupPdfRuntime } from "@/lib/pdf-runtime";
 import { studyDocuments, type StudyPdf, type SubjectIconId } from "@/lib/study";
 
 type MaterialCard = {
@@ -54,6 +54,10 @@ export const Route = createFileRoute("/library")({
 function Page() {
   const [previewDoc, setPreviewDoc] = useState<StudyPdf | null>(null);
   const [missingMaterial, setMissingMaterial] = useState<MaterialCard | null>(null);
+
+  useEffect(() => {
+    scheduleIdlePdfWarmup();
+  }, []);
   const materialCardIds = new Set(MATERIALS_2026_2027.map((item) => item.docId));
   const additionalMaterials = studyDocuments.filter(
     (doc) => doc.category === "material" && !materialCardIds.has(doc.id),
