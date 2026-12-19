@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AppShell, BackLink, TopBar, XpBadge, meta } from "@/components/AppShell";
 import { PdfPreviewModal, PdfResourceRow } from "@/components/PdfViewer";
 import { SubjectIcon } from "@/components/SubjectIcon";
+import { prefetchPdfPreview, warmupPdfRuntime } from "@/lib/pdf-runtime";
 import { studyDocuments, type StudyPdf, type SubjectIconId } from "@/lib/study";
 
 type MaterialCard = {
@@ -109,6 +110,13 @@ function Page() {
                   <div className="mt-3 grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
+                      onMouseEnter={() => {
+                        void warmupPdfRuntime();
+                      }}
+                      onFocus={() => {
+                        void warmupPdfRuntime();
+                      }}
+                      onPointerDown={() => doc && prefetchPdfPreview(doc)}
                       onClick={() => (doc ? setPreviewDoc(doc) : setMissingMaterial(item))}
                       className={openBtnClass}
                     >
